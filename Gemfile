@@ -4,6 +4,9 @@ source "https://rubygems.org"
 
 gemspec
 
+gem "base64", "~> 0.2.0"
+gem "csv", "~> 3.3.0"
+
 gem "html-proofer", "~> 5.0", group: :test
 
 platforms :mingw, :x64_mingw, :mswin, :jruby do
