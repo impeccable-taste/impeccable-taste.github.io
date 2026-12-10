@@ -26,3 +26,4 @@ _sass/vendors
 assets/js/dist
 .site-scripts/spooky.7z
 .site-scripts/.cache/imdbinfo/waf_cookies.json
+.site-scripts/.venv/

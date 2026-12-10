@@ -9,9 +9,10 @@ from PIL import Image
 from io import BytesIO
 
 # DEFAULTS AND CONSTANTS
-DEFAULT_TEMPLATE = "../_drafts/film-review-template.md"
-DEFAULT_LOCATION = "../_posts/"
-IMAGE_LOCATION = "../assets/img/posts/"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_TEMPLATE = str(PROJECT_ROOT / "_drafts" / "film-review-template.md")
+DEFAULT_LOCATION = str(PROJECT_ROOT / "_posts")
+IMAGE_LOCATION = str(PROJECT_ROOT / "assets" / "img" / "posts")
 DEBUG_MODE = False
 
 # TMDB API CONFIGURATION
@@ -154,7 +155,7 @@ def download_and_resize_image(image_url, save_location, file_name):
                 os.makedirs(save_location, exist_ok=True)
                 # Save the image in PNG format
                 img.save(save_path, "PNG")
-        print(YELLOW+"Image saved successfully at "+DARK_GRAY+save_location+"\\"+YELLOW+f"{file_name}.png"+RESET)
+        print(YELLOW+"Image saved successfully at "+DARK_GRAY+save_path+RESET)
     except Exception as e:
         print(BRIGHT_RED+"An error occurred downloading the image: "+RESET+str(e))
 
@@ -365,7 +366,7 @@ def create_file_structure_and_copy_template(review_name_input,release_year):
             output_file.write(output_content)
 
     print(BRIGHT_BLUE + "\nMarkdown file created:" +RESET)
-    print(DARK_GRAY +f"\t{save_location}\\" +YELLOW +output_filename +RESET)
+    print(DARK_GRAY +"\t" +YELLOW +output_file_path +RESET)
 
     # SEARCH MOVIE AND DOWNLOAD POSTER
     download_and_resize_poster(review_filename, review_pretty_title, image_save_location, release_year)
